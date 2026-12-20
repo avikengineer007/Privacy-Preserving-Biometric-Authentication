@@ -1,0 +1,78 @@
+services:
+  node1:
+    build: .
+    command: >
+      uvicorn nodes.server:app --host 0.0.0.0 --port 8001
+      --ssl-keyfile /app/certs/node1.key
+      --ssl-certfile /app/certs/node1.crt
+      --ssl-ca-certs /app/certs/ca.crt
+      --ssl-cert-reqs 2
+    environment:
+      PRIVBIO_PARTY_ID: "0"
+      PRIVBIO_DB_PATH: "/app/node_data/node1.db"
+    volumes:
+      - ./certs:/app/certs:ro
+      - node1_data:/app/node_data
+    ports:
+      - "8001:8001"
+
+  node2:
+    build: .
+    command: >
+      uvicorn nodes.server:app --host 0.0.0.0 --port 8002
+      --ssl-keyfile /app/certs/node2.key
+      --ssl-certfile /app/certs/node2.crt
+      --ssl-ca-certs /app/certs/ca.crt
+      --ssl-cert-reqs 2
+    environment:
+      PRIVBIO_PARTY_ID: "1"
+      PRIVBIO_DB_PATH: "/app/node_data/node2.db"
+    volumes:
+      - ./certs:/app/certs:ro
+      - node2_data:/app/node_data
+    ports:
+      - "8002:8002"
+
+  node3:
+    build: .
+    command: >
+      uvicorn nodes.server:app --host 0.0.0.0 --port 8003
+      --ssl-keyfile /app/certs/node3.key
+      --ssl-certfile /app/certs/node3.crt
+      --ssl-ca-certs /app/certs/ca.crt
+      --ssl-cert-reqs 2
+    environment:
+      PRIVBIO_PARTY_ID: "2"
+      PRIVBIO_DB_PATH: "/app/node_data/node3.db"
+    volumes:
+      - ./certs:/app/certs:ro
+      - node3_data:/app/node_data
+    ports:
+      - "8003:8003"
+
+  gateway:
+    build: .
+    command: >
+      uvicorn nodes.gateway:create_gateway_app --factory --host 0.0.0.0 --port 8000
+      --ssl-keyfile /app/certs/gateway.key
+      --ssl-certfile /app/certs/gateway.crt
+      --ssl-ca-certs /app/certs/ca.crt
+      --ssl-cert-reqs 2
+    environment:
+      PRIVBIO_NODE_URLS: "https://node1:8001,https://node2:8002,https://node3:8003"
+      PRIVBIO_CA_CERT: "/app/certs/ca.crt"
+      PRIVBIO_CLIENT_CERT: "/app/certs/gateway.crt"
+      PRIVBIO_CLIENT_KEY: "/app/certs/gateway.key"
+    depends_on:
+      - node1
+      - node2
+      - node3
+    volumes:
+      - ./certs:/app/certs:ro
+    ports:
+      - "8000:8000"
+
+volumes:
+  node1_data:
+  node2_data:
+  node3_data:
