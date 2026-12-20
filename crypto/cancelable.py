@@ -6,6 +6,7 @@ import hashlib
 import hmac
 import secrets
 from dataclasses import dataclass
+from functools import lru_cache
 
 import numpy as np
 
@@ -32,6 +33,7 @@ def derive_projection_seed(user_key: bytes, key_version: int = 1, app_id: str = 
     return int.from_bytes(digest, byteorder="big")
 
 
+@lru_cache(maxsize=256)
 def build_orthogonal_projection(
     input_dim: int,
     output_dim: int,

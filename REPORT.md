@@ -17,10 +17,10 @@
 
 | Attack | Mitigated | Key Observation |
 | :--- | :---: | :--- |
-| single_node_dump | Yes | `{"cosine_similarity_recovered_vs_target": 0.03884875029325485, "n_parties": 3}` |
-| colluding_t_minus_1_vs_t | Yes | `{"shamir_t_minus_1_cosine": 0.6350521818596, "additive_n_minus_1_cosine": -0.049124084413051605, "shamir_t_exact_reconstruct": true}` |
+| single_node_dump | Yes | `{"cosine_similarity_recovered_vs_target": -0.007829156704246998, "n_parties": 3}` |
+| colluding_t_minus_1_vs_t | Yes | `{"shamir_t_minus_1_cosine": 0.6303276521708525, "additive_n_minus_1_cosine": 0.0075205652974545956, "shamir_t_exact_reconstruct": true}` |
 | hill_climbing_score_leak | Yes | `{"unprotected_queries_to_reach_threshold": 81, "unprotected_final_score": 0.5623492002487183, "privbio_blocked_at_query": 6, "privbio_attacker_accepted": false}` |
-| cross_application_linkage | Yes | `{"mean_same_app_cosine": 1.0000000536441802, "mean_cross_app_cosine": -0.0011312095855828374, "max_abs_cross_app_cosine": 0.13825878500938416}` |
+| cross_application_linkage | Yes | `{"mean_same_app_cosine": 1.000000035762787, "mean_cross_app_cosine": 0.023220750608015806, "max_abs_cross_app_cosine": 0.08907202631235123}` |
 | probe_replay | Yes | `{"first_auth_accepted": true, "replay_rejected": true}` |
 
 ## 3. Honest Limitations
